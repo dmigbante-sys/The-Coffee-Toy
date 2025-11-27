@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Coffee Toy - Menu & Order</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body id="menu-page">
+    <div id="message-box"></div>
+    
+    <nav>
+        <div class="logo">THE COFFEE TOY</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">HOME</a>
+            <a href="menu.html" class="nav-link active">MENU</a>
+            <a href="about.html" class="nav-link">ABOUT</a>
+            <a href="contact.html" class="nav-link">CONTACT</a>
+        </div>
+    </nav>
+    
+    <section id="menu" style="text-align: center;">
+        <h2 class="section-title">PURCHASE DRINKS</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi2esmZy-picRv9b9Yx4Dq5f6IZMz-gJoHFA&s" />
+                <h3>Mocha Latte</h3>
+                <p>Rich chocolate and espresso blend.</p>
+                <span>$4.50</span>
+                <button class="add-to-cart-btn" onclick="addToCart('Mocha Latte', 4.50)">ADD TO CART</button>
+            </div>
+            <div class="menu-item">
+                <img src="https://images-ext-1.discordapp.net/external/IoDg3-jUL-R9cOcPg4UFtxVw74lfH8IXu_y7wNHY0aE/%3Fq%3Dtbn%3AANd9GcTCxOtN-KT2uaGGVEBjoOYqHZ4Kjp_8m5pvMg%26s/https/encrypted-tbn0.gstatic.com/images?format=webp&width=324&height=243	" />
+                <h3>Matcha Latte</h3>
+                <p>Earthy green tea with steamed milk.</p>
+                <span>$5.00</span>
+                <button class="add-to-cart-btn" onclick="addToCart('Matcha Latte', 5.00)">ADD TO CART</button>
+            </div>
+            <div class="menu-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7Wi5SC30l-UJRXKV0HOkT8WbeITtSukPFsg&s" />
+                <h3>Spanish Latte</h3>
+                <p>Sweet, condensed milk espresso.</p>
+                <span>$4.75</span>
+                <button class="add-to-cart-btn" onclick="addToCart('Spanish Latte', 4.75)">ADD TO CART</button>
+            </div>
+            <div class="menu-item">
+                <img src="https://images-ext-1.discordapp.net/external/JzjYOzvwJkjstWQPYZ6nQyjFifHr-W1FWCylvBqFkjI/%3Fresize%3D819%252C1024%26ssl%3D1/https/i0.wp.com/www.etfoodvoyage.com/wp-content/uploads/2022/08/rsz_coffee_-_biscoff_iced_patte_4x5.jpg?format=webp&width=744&height=930" />
+                <h3>Biscoff Latte</h3>
+                <p>Creamy latte with spiced cookie flavor.</p>
+                <span>$5.25</span>
+                <button class="add-to-cart-btn" onclick="addToCart('Biscoff Latte', 5.25)">ADD TO CART</button>
+            </div>
+            <div class="menu-item">
+                <img src="https://images-ext-1.discordapp.net/external/vJ4BQ-yEKRa9HbIcY8WZOuhUlv3iB8VuitA1HpKFqMQ/%3Fs%3D612x612%26w%3D0%26k%3D20%26c%3DtrsNtjalA6r9eGka845eO1nYOP0yogvLWqBAg-jsBlM%3D/https/media.istockphoto.com/id/1030018926/photo/coffee-americano-it-made-from-espresso-and-hot-water-uk.jpg?format=webp&width=765&height=510" />
+                <h3>Americano</h3>
+                <p>Simple and bold espresso with hot water.</p>
+                <span>$3.50</span>
+                <button class="add-to-cart-btn" onclick="addToCart('Americano', 3.50)">ADD TO CART</button>
+            </div>
+            <div class="menu-item">
+                <img src="https://images-ext-1.discordapp.net/external/eUwxRpqKdW9ez-eanKSMoMVZETtuQ3r9DeOkb3U2Rl8/https/www.shutterstock.com/image-photo/ice-coffee-tall-glass-cream-600nw-2333005689.jpg?format=webp&width=750&height=500" />
+                <h3>Cappuccino</h3>
+                <p>Equal parts espresso, steamed milk, and foam.</p>
+                <span>$4.25</span>
+                <button class="add-to-cart-btn" onclick="addToCart('Cappuccino', 4.25)">ADD TO CART</button>
+            </div>
+        </div>
+        <button class="checkout-btn" onclick="openCheckoutModal()">VIEW CART & CHECKOUT</button>
+    </section>
+    
+    <div id="checkout-modal" class="modal-overlay" onclick="if(event.target.id === 'checkout-modal') closeCheckoutModal()">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCheckoutModal()">&times;</span>
+            <h2>Your Order Summary</h2>
+            <ul id="cart-items-list"></ul>
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="cart-total">
+                <span>Tax (8%):</span>
+                <span id="cart-tax">$0.00</span>
+            </div>
+            <div class="cart-total" style="color: var(--color-primary); font-size: 24px;">
+                <span>Total:</span>
+                <span id="cart-total-final">$0.00</span>
+            </div>
+            <form id="payment-form" class="payment-form">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" required maxlength="19" pattern="\d{4} \d{4} \d{4} \d{4}">
+                <div class="card-details">
+                    <div>
+                        <label for="expiry-date">Expiry Date</label>
+                        <input type="text" id="expiry-date" placeholder="MM/YY" required maxlength="5" pattern="\d{2}/\d{2}">
+                    </div>
+                    <div>
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="XXX" required maxlength="3" pattern="\d{3}">
+                    </div>
+                </div>
+                <button type="submit" id="pay-now-btn">PAY NOW</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

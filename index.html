@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Coffee Toy - Home</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body id="index-page">
+    <div id="message-box"></div>
+    
+    <nav>
+        <div class="logo">THE COFFEE TOY</div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">HOME</a>
+            <a href="menu.html" class="nav-link">MENU</a>
+            <a href="about.html" class="nav-link">ABOUT</a>
+            <a href="contact.html" class="nav-link">CONTACT</a>
+        </div>
+    </nav>
+    
+    <header id="home">
+        <h1>THE COFFEE TOY</h1>
+        <div class="best-sellers">Best Sellers!</div>
+        <div class="product-row">
+            <div class="product">
+                <img src="https://images-ext-1.discordapp.net/external/ddOPahK9t2jbEnlgmeNy3kLefcbaKnyJ7t02y1cuUCQ/%3Fq%3Dtbn%3AANd9GcQi2esmZy-picRv9b9Yx4Dq5f6IZMz-gJoHFA%26s/https/encrypted-tbn0.gstatic.com/images?format=webp&width=229&height=344" />
+                <h3>Mocha Latte</h3>
+                <button class="add-to-cart-btn" onclick="addToCart('Mocha Latte', 4.50)">ADD TO CART ($4.50)</button>
+            </div>
+            <div class="product">
+                <img src="https://images-ext-1.discordapp.net/external/IoDg3-jUL-R9cOcPg4UFtxVw74lfH8IXu_y7wNHY0aE/%3Fq%3Dtbn%3AANd9GcTCxOtN-KT2uaGGVEBjoOYqHZ4Kjp_8m5pvMg%26s/https/encrypted-tbn0.gstatic.com/images?format=webp&width=324&height=243" />
+                <h3>Matcha Latte</h3>
+                <button class="add-to-cart-btn" onclick="addToCart('Matcha Latte', 5.00)">ADD TO CART ($5.00)</button>
+            </div>
+            <div class="product">
+                <img src="https://images-ext-1.discordapp.net/external/wonzXIegh9x05VdZzYtN60bf6csLw_8WqUflYN_K2FQ/%3Fq%3Dtbn%3AANd9GcQ7Wi5SC30l-UJRXKV0HOkT8WbeITtSukPFsg%26s/https/encrypted-tbn0.gstatic.com/images?format=webp&width=344&height=229" />
+                <h3>Spanish Latte</h3>
+                <button class="add-to-cart-btn" onclick="addToCart('Spanish Latte', 4.75)">ADD TO CART ($4.75)</button>
+            </div>
+        </div>
+        <button class="checkout-btn" onclick="window.location.href='menu.html'">VIEW FULL MENU</button>
+    </header>
+
+    <script src="script.js"></script>
+</body>
+</html>
